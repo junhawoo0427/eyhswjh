@@ -60,25 +60,25 @@
             font-family: 'Fira Code', monospace;
         }
 
-        /* Brick Wall CSS Pattern */
+        /* Distressed Brick Wall CSS Pattern */
         .dark .brick-wall {
             background-color: #05060a;
             background-image:
-                linear-gradient(335deg, #0e1017 23px, transparent 23px),
-                linear-gradient(155deg, #0e1017 23px, transparent 23px),
-                linear-gradient(335deg, #0e1017 23px, transparent 23px),
-                linear-gradient(155deg, #0e1017 23px, transparent 23px);
+                linear-gradient(335deg, #0d0f16 23px, transparent 23px),
+                linear-gradient(155deg, #0d0f16 23px, transparent 23px),
+                linear-gradient(335deg, #0d0f16 23px, transparent 23px),
+                linear-gradient(155deg, #0d0f16 23px, transparent 23px);
             background-size: 58px 58px;
             background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
         }
 
         .light .brick-wall {
-            background-color: #f3f4f6;
+            background-color: #f1f3f7;
             background-image:
-                linear-gradient(335deg, #e5e7eb 23px, transparent 23px),
-                linear-gradient(155deg, #e5e7eb 23px, transparent 23px),
-                linear-gradient(335deg, #e5e7eb 23px, transparent 23px),
-                linear-gradient(155deg, #e5e7eb 23px, transparent 23px);
+                linear-gradient(335deg, #e2e6ee 23px, transparent 23px),
+                linear-gradient(155deg, #e2e6ee 23px, transparent 23px),
+                linear-gradient(335deg, #e2e6ee 23px, transparent 23px),
+                linear-gradient(155deg, #e2e6ee 23px, transparent 23px);
             background-size: 58px 58px;
             background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
         }
@@ -95,42 +95,104 @@
         }
         .dark ::-webkit-scrollbar-thumb {
             background: #ff0055;
-            border-radius: 0px;
             border: 2px solid #05060a;
         }
         ::-webkit-scrollbar-thumb {
             background: #05060a;
-            border-radius: 0px;
         }
 
-        /* Interactive Canvas Overlay */
-        #spray-canvas {
+        /* Persistent Graffiti Background Canvas Layers */
+        #bg-graffiti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            mix-blend-mode: screen;
+        }
+        .light #bg-graffiti-canvas {
+            mix-blend-mode: multiply;
+        }
+
+        #temp-spray-canvas {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
             pointer-events: none;
-            z-index: 15;
+            z-index: 45;
             mix-blend-mode: screen;
         }
-        .light #spray-canvas {
+        .light #temp-spray-canvas {
             mix-blend-mode: multiply;
+        }
+
+        /* Halftone Distressed Text Effect */
+        .halftone-bg {
+            background-image: radial-gradient(rgba(212,255,0,0.15) 1px, transparent 0);
+            background-size: 16px 16px;
         }
     </style>
 </head>
 <body class="brick-wall text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300 relative overflow-x-hidden">
 
-    <!-- Interactive Spray Paint Particle System Canvas -->
-    <canvas id="spray-canvas"></canvas>
+    <!-- Persistent Background Canvas for permanent graffiti designs -->
+    <canvas id="bg-graffiti-canvas"></canvas>
+    
+    <!-- Temporary Active Paint Particles Canvas -->
+    <canvas id="temp-spray-canvas"></canvas>
 
-    <!-- Ambient glowing vapor (Dark Mode Only) -->
-    <div class="absolute top-0 left-0 w-full h-[800px] bg-gradient-to-b from-graffiti-neonViolet/15 via-transparent to-transparent pointer-events-none -z-10 dark:block hidden"></div>
+    <!-- Urban Spray Paint Dripping Header Divider decoration -->
+    <div class="absolute top-0 left-0 w-full h-[800px] bg-gradient-to-b from-graffiti-neonViolet/10 via-transparent to-transparent pointer-events-none z-0 dark:block hidden"></div>
 
     <!-- Toast Notification (Graffiti Sticker Style) -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-graffiti-black text-white dark:bg-white dark:text-graffiti-black px-6 py-4 border-4 border-graffiti-neonPink dark:border-graffiti-toxicLime shadow-brutal-shadow dark:shadow-[4px_4px_0px_0px_rgba(212,255,0,1)] flex items-center gap-3 rounded-none">
+    <div id="toast" class="fixed bottom-6 left-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-graffiti-black text-white dark:bg-white dark:text-graffiti-black px-6 py-4 border-4 border-graffiti-neonPink dark:border-graffiti-toxicLime shadow-brutal-shadow dark:shadow-[4px_4px_0px_0px_rgba(212,255,0,1)] flex items-center gap-3 rounded-none">
         <div class="w-3 h-3 bg-graffiti-neonPink dark:bg-graffiti-toxicLime animate-ping rounded-full"></div>
-        <span id="toast-message" class="font-extrabold text-sm marker-font tracking-wide">SYSTEM REBOOTED</span>
+        <span id="toast-message" class="font-extrabold text-sm marker-font tracking-wide">WALL CLEANED</span>
+    </div>
+
+    <!-- Interactive Graffiti Toolkit -->
+    <div class="fixed right-6 bottom-24 sm:bottom-6 z-40 bg-slate-950/90 border-4 border-slate-900 p-4 shadow-brutal-shadow max-w-[280px] text-white">
+        <div class="flex items-center justify-between border-b-2 border-slate-800 pb-2 mb-3">
+            <span class="text-xs font-black marker-font text-graffiti-toxicLime tracking-widest flex items-center gap-1.5">
+                <i data-lucide="palette" class="w-4 h-4"></i> GRAFFITI TOOLKIT
+            </span>
+            <span class="text-[8px] font-mono bg-graffiti-neonPink px-1.5 py-0.5 text-white">LIVE</span>
+        </div>
+        <div class="space-y-3">
+            <!-- Nozzle Caps -->
+            <div>
+                <span class="text-[9px] font-mono text-slate-400 block mb-1">// SPRAY CAP SIZE</span>
+                <div class="grid grid-cols-3 gap-1">
+                    <button onclick="setBrushSize(8)" id="btn-size-8" class="text-[10px] font-bold p-1 bg-slate-900 border border-slate-700 hover:border-white transition-all text-center">Skinny</button>
+                    <button onclick="setBrushSize(20)" id="btn-size-20" class="text-[10px] font-bold p-1 bg-graffiti-toxicLime text-slate-950 border border-transparent transition-all text-center">Medium</button>
+                    <button onclick="setBrushSize(40)" id="btn-size-40" class="text-[10px] font-bold p-1 bg-slate-900 border border-slate-700 hover:border-white transition-all text-center">Fat Cap</button>
+                </div>
+            </div>
+            <!-- Spray Colors -->
+            <div>
+                <span class="text-[9px] font-mono text-slate-400 block mb-1">// PALETTE COLOR</span>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="setSprayColor('#d4ff00')" class="w-5 h-5 rounded-full border border-white/40 focus:scale-110 transition-transform" style="background-color: #d4ff00;"></button>
+                    <button onclick="setSprayColor('#ff0055')" class="w-5 h-5 rounded-full border border-white/40 focus:scale-110 transition-transform" style="background-color: #ff0055;"></button>
+                    <button onclick="setSprayColor('#00e5ff')" class="w-5 h-5 rounded-full border border-white/40 focus:scale-110 transition-transform" style="background-color: #00e5ff;"></button>
+                    <button onclick="setSprayColor('#7a00ff')" class="w-5 h-5 rounded-full border border-white/40 focus:scale-110 transition-transform" style="background-color: #7a00ff;"></button>
+                    <button onclick="setSprayColor('#ff5500')" class="w-5 h-5 rounded-full border border-white/40 focus:scale-110 transition-transform" style="background-color: #ff5500;"></button>
+                </div>
+            </div>
+            <!-- Action buttons -->
+            <div class="pt-2 flex gap-2">
+                <button onclick="clearGraffiti()" class="flex-1 py-1.5 text-center text-[10px] font-black bg-slate-800 hover:bg-graffiti-neonPink text-white border border-slate-700 transition-colors flex items-center justify-center gap-1">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 벽면 청소
+                </button>
+                <div class="text-[8px] font-mono text-slate-500 leading-none self-center text-right">
+                    DRAG & PAINT ANYWHERE!
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Header Navigation -->
@@ -179,11 +241,19 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+    <section class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden z-10">
         <!-- Giant Splashed Tag Behind Text -->
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none opacity-[0.08] dark:opacity-[0.15] z-0 text-center w-full">
             <span class="tag-font text-[18vw] font-black tracking-tighter leading-none block text-graffiti-neonPink">STREET</span>
             <span class="marker-font text-[14vw] font-black tracking-tighter leading-none block text-graffiti-toxicLime">ARTISTS</span>
+        </div>
+
+        <!-- Extra Urban Graff Decorative Tag Elements -->
+        <div class="absolute left-10 top-1/4 -rotate-12 select-none pointer-events-none font-black text-2xl marker-font text-graffiti-neonCyan/20 uppercase tracking-widest leading-none hidden lg:block">
+            // SHIBUYA_TUNNEL
+        </div>
+        <div class="absolute right-12 bottom-1/4 rotate-12 select-none pointer-events-none font-black text-3xl tag-font text-graffiti-warningOrange/20 uppercase tracking-widest leading-none hidden lg:block">
+            CREATIVE_BOMB
         </div>
 
         <div class="max-w-5xl mx-auto px-4 text-center relative z-10 space-y-8">
@@ -217,7 +287,7 @@
 
             <!-- Hint text -->
             <p class="text-[10px] text-slate-400 dark:text-slate-500 font-mono tracking-wider animate-pulse pt-4">
-                [HINT: 마우스를 이리저리 흔들거나 클릭하면 화면 가득 네온 스프레이가 분사됩니다!]
+                [HINT: 마우스를 드래그하여 화면 가득 나만의 네온 스프레이 그래피티를 남겨보세요!]
             </p>
         </div>
 
@@ -230,7 +300,7 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-24 bg-slate-950 dark:bg-graffiti-charcoal transition-colors duration-300 relative">
+    <section id="about" class="py-24 bg-slate-950 dark:bg-graffiti-charcoal transition-colors duration-300 relative z-10">
         <div class="max-w-6xl mx-auto px-4">
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div class="space-y-6">
@@ -291,7 +361,7 @@
     </section>
 
     <!-- Tech Stack Section -->
-    <section id="skills" class="py-24 border-t-4 border-slate-950 dark:border-graffiti-darkGray bg-graffiti-gray/30 dark:bg-slate-900/40 transition-colors duration-300 relative">
+    <section id="skills" class="py-24 border-t-4 border-slate-950 dark:border-graffiti-darkGray bg-graffiti-gray/30 dark:bg-slate-900/40 transition-colors duration-300 relative z-10">
         <div class="max-w-6xl mx-auto px-4">
             <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
                 <span class="text-xs font-black text-graffiti-neonPink dark:text-graffiti-toxicLime tracking-widest font-mono uppercase block">// STENCIL INVENTORY</span>
@@ -341,7 +411,7 @@
     </section>
 
     <!-- Project Showcase Section -->
-    <section id="projects" class="py-24 border-t-4 border-slate-950 dark:border-graffiti-darkGray bg-white/60 dark:bg-graffiti-black/20 transition-colors duration-300">
+    <section id="projects" class="py-24 border-t-4 border-slate-950 dark:border-graffiti-darkGray bg-white/60 dark:bg-graffiti-black/20 transition-colors duration-300 relative z-10">
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                 <div class="space-y-3">
@@ -429,7 +499,7 @@
     </section>
 
     <!-- Sorting Algorithm Visualizer Section -->
-    <section id="visualizer" class="py-24 border-t-4 border-slate-950 dark:border-graffiti-darkGray bg-graffiti-gray/40 dark:bg-slate-900/30 transition-colors duration-300">
+    <section id="visualizer" class="py-24 border-t-4 border-slate-950 dark:border-graffiti-darkGray bg-graffiti-gray/40 dark:bg-slate-900/30 transition-colors duration-300 relative z-10">
         <div class="max-w-4xl mx-auto px-4">
             <div class="text-center space-y-4 mb-12">
                 <span class="text-xs font-black text-graffiti-neonPink dark:text-graffiti-toxicLime tracking-widest font-mono uppercase block">// GRAPH EQUALIZER</span>
@@ -481,7 +551,7 @@
     </section>
 
     <!-- Simulated Terminal Section -->
-    <section id="terminal" class="py-24 border-t-4 border-slate-950 dark:border-graffiti-darkGray bg-white/50 dark:bg-graffiti-black/10 transition-colors duration-300">
+    <section id="terminal" class="py-24 border-t-4 border-slate-950 dark:border-graffiti-darkGray bg-white/50 dark:bg-graffiti-black/10 transition-colors duration-300 relative z-10">
         <div class="max-w-4xl mx-auto px-4">
             <div class="text-center space-y-4 mb-12">
                 <span class="text-xs font-black text-graffiti-neonPink dark:text-graffiti-toxicLime tracking-widest font-mono uppercase block">// SHELL EMULATOR</span>
@@ -524,7 +594,7 @@
     </section>
 
     <!-- Guestbook Section -->
-    <section id="guestbook" class="py-24 border-t-4 border-slate-950 dark:border-graffiti-darkGray bg-graffiti-gray/40 dark:bg-slate-900/30 transition-colors duration-300">
+    <section id="guestbook" class="py-24 border-t-4 border-slate-950 dark:border-graffiti-darkGray bg-graffiti-gray/40 dark:bg-slate-900/30 transition-colors duration-300 relative z-10">
         <div class="max-w-4xl mx-auto px-4">
             <div class="text-center space-y-4 mb-12">
                 <span class="text-xs font-black text-graffiti-neonPink dark:text-graffiti-toxicLime tracking-widest font-mono uppercase block">// STICKER WALL</span>
@@ -541,11 +611,11 @@
                     <form id="guestbook-form" onsubmit="addGuestbookMsg(event)" class="space-y-4">
                         <div>
                             <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 font-mono">// 작성자</label>
-                            <input type="text" id="gb-author" required placeholder="이름 또는 닉네임" class="w-full bg-slate-50 dark:bg-graffiti-black border-2 border-slate-950 dark:border-graffiti-darkGray px-3 py-2.5 text-sm text-slate-950 dark:text-white focus:outline-none focus:border-graffiti-neonPink">
+                            <input type="text" id="gb-author" required placeholder="이름 또는 닉네임" class="w-full bg-slate-55 dark:bg-graffiti-black border-2 border-slate-950 dark:border-graffiti-darkGray px-3 py-2.5 text-sm text-slate-950 dark:text-white focus:outline-none focus:border-graffiti-neonPink">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 font-mono">// 메시지 내용</label>
-                            <textarea id="gb-text" required placeholder="예: '포트폴리오 너무 멋지네요!'" rows="3" class="w-full bg-slate-50 dark:bg-graffiti-black border-2 border-slate-950 dark:border-graffiti-darkGray px-3 py-2.5 text-sm text-slate-950 dark:text-white focus:outline-none focus:border-graffiti-neonPink resize-none"></textarea>
+                            <textarea id="gb-text" required placeholder="예: '포트폴리오 너무 멋지네요!'" rows="3" class="w-full bg-slate-55 dark:bg-graffiti-black border-2 border-slate-950 dark:border-graffiti-darkGray px-3 py-2.5 text-sm text-slate-950 dark:text-white focus:outline-none focus:border-graffiti-neonPink resize-none"></textarea>
                         </div>
                         <button type="submit" class="w-full py-3 bg-graffiti-black hover:bg-graffiti-neonPink dark:bg-white text-white dark:text-graffiti-black hover:dark:text-white font-black uppercase tracking-wider text-xs border-2 border-slate-950 transition-all marker-font">
                             메시지 등록
@@ -581,7 +651,7 @@
                 </button>
             </div>
             <!-- Modal Body -->
-            <div class="p-6 space-y-6 max-h-[70vh] overflow-y-auto text-slate-700 dark:text-slate-300">
+            <div class="p-6 space-y-6 max-h-[70vh] overflow-y-auto text-slate-700 dark:text-slate-300 font-bold">
                 <div>
                     <h4 class="text-[11px] text-graffiti-neonPink dark:text-graffiti-toxicLime font-extrabold uppercase tracking-widest mb-2 font-mono">// 프로젝트 개요</h4>
                     <p class="leading-relaxed text-sm font-bold" id="modal-desc">상세 프로젝트 상세 설명 텍스트가 표시됩니다.</p>
@@ -603,7 +673,7 @@
     </div>
 
     <!-- Footer -->
-    <footer class="bg-white dark:bg-graffiti-black border-t-4 border-slate-950 py-12 text-center text-sm text-slate-500 font-mono tracking-wider transition-colors duration-300">
+    <footer class="bg-white dark:bg-graffiti-black border-t-4 border-slate-950 py-12 text-center text-sm text-slate-500 font-mono tracking-wider transition-colors duration-300 relative z-10">
         <p class="mb-2 font-bold text-slate-950 dark:text-slate-400 marker-font text-base">© 2026 Student Developer. Coded for Information Science Club.</p>
         <p class="text-[10px] text-slate-400 dark:text-slate-600">STREET TAGGED PORTFOLIO SYSTEM. ALL INTEGRATED COMPONENTS FUNCTIONAL.</p>
     </footer>
@@ -624,14 +694,14 @@
                 // Initialize Tone Noise Source for Spray Drips
                 noiseSynth = new Tone.Noise({
                     type: "pink",
-                    volume: -15
+                    volume: -12
                 });
 
                 // Auto filter to make it sound like a tight "pssssh" spray can burst
                 const bandpass = new Tone.Filter({
                     type: "bandpass",
-                    frequency: 3500,
-                    Q: 2
+                    frequency: 3800,
+                    Q: 2.2
                 }).toDestination();
 
                 noiseSynth.connect(bandpass);
@@ -703,7 +773,7 @@
 
         function toggleTheme() {
             startAudioContext();
-            triggerSpraySound(0.35); // Long spray for theme change
+            triggerSpraySound(0.4); // Long spray for theme change
 
             const isDark = document.documentElement.classList.toggle('dark');
             document.documentElement.classList.toggle('light', !isDark);
@@ -1147,104 +1217,296 @@
 
 
         // ----------------------------------------------------
-        // 9. Interactive Particle Spray Logic (Mouse Move Paint Drips)
+        // 9. Persistent Spray Paint Engine (Dripping Canvas Module)
         // ----------------------------------------------------
-        const canvas = document.getElementById('spray-canvas');
-        const ctx = canvas.getContext('2d');
+        const bgCanvas = document.getElementById('bg-graffiti-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const tempCanvas = document.getElementById('temp-spray-canvas');
+        const tempCtx = tempCanvas.getContext('2d');
+
         let particles = [];
+        let permanentDrips = [];
+        let isMouseDown = false;
+        let lastX = 0, lastY = 0;
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+        // Custom Paint Brush Tool States
+        let currentBrushSize = 20;
+        let currentSprayColor = '#d4ff00'; // Default Neon Lime Green
+
+        const toxicColors = ['#d4ff00', '#ff0055', '#7a00ff', '#00e5ff', '#ff5500'];
+
+        function setBrushSize(size) {
+            currentBrushSize = size;
+            // Manage visual selection states on tool elements
+            const sizes = [8, 20, 40];
+            sizes.forEach(s => {
+                const btn = document.getElementById(`btn-size-${s}`);
+                if (s === size) {
+                    btn.className = "text-[10px] font-bold p-1 bg-graffiti-toxicLime text-slate-950 border border-transparent transition-all text-center";
+                } else {
+                    btn.className = "text-[10px] font-bold p-1 bg-slate-900 border border-slate-700 hover:border-white transition-all text-center text-white";
+                }
+            });
+            startAudioContext();
+            triggerSpraySound(0.1);
         }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
 
-        class Particle {
-            constructor(x, y, color) {
+        function setSprayColor(color) {
+            currentSprayColor = color;
+            startAudioContext();
+            triggerSpraySound(0.08);
+        }
+
+        function resizeCanvases() {
+            // Resize global persistent backdrop layout safely
+            const documentWidth = document.documentElement.scrollWidth;
+            const documentHeight = document.documentElement.scrollHeight;
+            
+            // Backup canvas drawing to restore after resize
+            const backupCanvas = document.createElement('canvas');
+            backupCanvas.width = bgCanvas.width;
+            backupCanvas.height = bgCanvas.height;
+            const backupCtx = backupCanvas.getContext('2d');
+            backupCtx.drawImage(bgCanvas, 0, 0);
+
+            bgCanvas.width = documentWidth;
+            bgCanvas.height = documentHeight;
+            
+            // Restore drawing
+            bgCtx.drawImage(backupCanvas, 0, 0);
+
+            // Temp floating canvas stays viewport size
+            tempCanvas.width = window.innerWidth;
+            tempCanvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvases);
+        setTimeout(resizeCanvases, 200); // Trigger safe initialization once layout expands
+
+        class TempParticle {
+            constructor(x, y, dx, dy, size, color) {
                 this.x = x;
                 this.y = y;
+                this.dx = dx;
+                this.dy = dy;
+                this.radius = Math.random() * (size / 4) + 1;
                 this.color = color;
-                this.radius = Math.random() * 8 + 3;
-                this.dx = (Math.random() - 0.5) * 8;
-                this.dy = (Math.random() - 0.5) * 8;
-                this.alpha = 1;
-                this.decay = Math.random() * 0.015 + 0.008;
-                this.isDrip = Math.random() > 0.82; // Some spray particles will turn into vertical dripping lines
+                this.alpha = 1.0;
+                this.decay = Math.random() * 0.03 + 0.015;
             }
 
             draw() {
-                ctx.save();
-                ctx.globalAlpha = this.alpha;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = this.color;
-                // Add extreme glowing effect on the particles
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = this.color;
-                ctx.fill();
-                ctx.restore();
+                tempCtx.save();
+                tempCtx.globalAlpha = this.alpha;
+                tempCtx.beginPath();
+                tempCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                tempCtx.fillStyle = this.color;
+                tempCtx.shadowBlur = 12;
+                tempCtx.shadowColor = this.color;
+                tempCtx.fill();
+                tempCtx.restore();
             }
 
             update() {
                 this.x += this.dx;
                 this.y += this.dy;
-                
-                // Slow down
-                this.dx *= 0.96;
-                
-                if (this.isDrip) {
-                    this.dy += 0.12; // Gravitational dripping downwards
-                    this.radius = Math.max(1, this.radius - 0.04);
-                } else {
-                    this.dy *= 0.96;
-                }
-
+                this.dx *= 0.95;
+                this.dy *= 0.95;
                 this.alpha -= this.decay;
             }
         }
 
-        // Color pool matching the theme
-        const toxicColors = ['#d4ff00', '#ff0055', '#7a00ff', '#00e5ff', '#ff5500'];
+        class PermanentDrip {
+            constructor(docX, docY, size, color) {
+                this.x = docX;
+                this.y = docY;
+                this.originalY = docY;
+                this.radius = Math.random() * (size / 6) + 1.5;
+                this.color = color;
+                this.speedY = Math.random() * 0.8 + 0.4;
+                this.maxLength = Math.random() * 120 + 30;
+                this.isDone = false;
+            }
+
+            updateAndDraw() {
+                if (this.isDone) return;
+
+                this.y += this.speedY;
+                this.radius = Math.max(0.4, this.radius - 0.012); // Slightly shrink as it drips down
+
+                // Draw incremental trail to persistent canvas
+                bgCtx.save();
+                bgCtx.beginPath();
+                bgCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                bgCtx.fillStyle = this.color;
+                bgCtx.fill();
+                bgCtx.restore();
+
+                if (this.y - this.originalY > this.maxLength || this.radius <= 0.4) {
+                    this.isDone = true;
+                }
+            }
+        }
+
+        // Draw permanent circular airbrush splatter on persistent canvas
+        function drawAirbrushSplatter(docX, docY, size, color) {
+            bgCtx.save();
+            // Airbrush radiant spray simulation gradient
+            const grad = bgCtx.createRadialGradient(docX, docY, 1, docX, docY, size);
+            grad.addColorStop(0, color);
+            grad.addColorStop(0.2, color);
+            grad.addColorStop(0.5, hexToRgba(color, 0.4));
+            grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+            bgCtx.beginPath();
+            bgCtx.arc(docX, docY, size, 0, Math.PI * 2);
+            bgCtx.fillStyle = grad;
+            bgCtx.fill();
+            bgCtx.restore();
+
+            // Sometime produce drip physics
+            if (Math.random() > 0.85) {
+                permanentDrips.push(new PermanentDrip(docX, docY, size, color));
+            }
+        }
+
+        // Helper to convert HEX colors cleanly for alpha fading
+        function hexToRgba(hex, alpha) {
+            let c;
+            if(/^#([A-Fa-f0-9]{3}){1,2}$/.test(hex)){
+                c= hex.substring(1).split('');
+                if(c.length== 3){
+                    c= [c[0], c[0], c[1], c[1], c[2], c[2]];
+                }
+                c= '0x' + c.join('');
+                return 'rgba('+[(c>>16)&255, (c>>8)&255, c&255].join(',')+','+alpha+')';
+            }
+            return hex;
+        }
+
+        // Handle Active Drawing & Emission
+        function performSprayAction(clientX, clientY) {
+            startAudioContext();
+            triggerSpraySound(0.04);
+
+            const docX = clientX + window.pageXOffset;
+            const docY = clientY + window.pageYOffset;
+
+            // Paint permanent airbrush spot directly onto backend scrolling layout
+            drawAirbrushSplatter(docX, docY, currentBrushSize, currentSprayColor);
+
+            // Emit temporary explosive air sparks to active viewport canvas
+            const particleDensity = Math.floor(currentBrushSize / 2);
+            for (let i = 0; i < particleDensity; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * currentBrushSize;
+                const spX = clientX + Math.cos(angle) * distance;
+                const spY = clientY + Math.sin(angle) * distance;
+
+                const dx = (Math.random() - 0.5) * 4;
+                const dy = (Math.random() - 0.5) * 4;
+
+                particles.push(new TempParticle(spX, spY, dx, dy, currentBrushSize, currentSprayColor));
+            }
+        }
+
+        // Event hooks for clicking and drawing
+        window.addEventListener('mousedown', (e) => {
+            // Ignore toolkit and interactive containers
+            if (e.target.closest('button') || e.target.closest('select') || e.target.closest('input') || e.target.closest('textarea') || e.target.closest('form') || e.target.closest('a') || e.target.closest('#terminal') || e.target.closest('#detail-modal')) {
+                return;
+            }
+            isMouseDown = true;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            performSprayAction(e.clientX, e.clientY);
+        });
 
         window.addEventListener('mousemove', (e) => {
-            // Only generate particles if mouse is moving rapidly inside visible space
-            if (Math.random() > 0.8) {
-                const color = toxicColors[Math.floor(Math.random() * toxicColors.length)];
-                particles.push(new Particle(e.clientX, e.clientY, color));
-                triggerSpraySound(0.02); // Tiny rapid sound bits
+            if (!isMouseDown) {
+                // Sometime produce minor trace lines on mere hover for absolute hipness
+                if (Math.random() > 0.98) {
+                    performSprayAction(e.clientX, e.clientY);
+                }
+                return;
             }
+            
+            // Interpolate points for fast-dragging motions
+            const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+            const steps = Math.floor(dist / 3);
+            for (let i = 0; i < steps; i++) {
+                const ratio = i / steps;
+                const currX = lastX + (e.clientX - lastX) * ratio;
+                const currY = lastY + (e.clientY - lastY) * ratio;
+                performSprayAction(currX, currY);
+            }
+
+            lastX = e.clientX;
+            lastY = e.clientY;
         });
 
-        // Click sprays instantly on the page
-        window.addEventListener('mousedown', (e) => {
+        window.addEventListener('mouseup', () => { isMouseDown = false; });
+        window.addEventListener('mouseleave', () => { isMouseDown = false; });
+
+        // Touch alternatives for fluid painting on smart screens
+        window.addEventListener('touchstart', (e) => {
+            if (e.target.closest('button') || e.target.closest('select') || e.target.closest('input') || e.target.closest('textarea') || e.target.closest('form') || e.target.closest('a') || e.target.closest('#terminal') || e.target.closest('#detail-modal')) {
+                return;
+            }
+            isMouseDown = true;
+            const touch = e.touches[0];
+            lastX = touch.clientX;
+            lastY = touch.clientY;
+            performSprayAction(touch.clientX, touch.clientY);
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!isMouseDown) return;
+            const touch = e.touches[0];
+            performSprayAction(touch.clientX, touch.clientY);
+            lastX = touch.clientX;
+            lastY = touch.clientY;
+        });
+
+        window.addEventListener('touchend', () => { isMouseDown = false; });
+
+        // Wipe persistent drawings
+        function clearGraffiti() {
             startAudioContext();
-            triggerSpraySound(0.25);
-            const numSpray = 35;
-            for (let i = 0; i < numSpray; i++) {
-                const color = toxicColors[Math.floor(Math.random() * toxicColors.length)];
-                particles.push(new Particle(e.clientX, e.clientY, color));
-            }
-        });
+            triggerSpraySound(0.6); // Massive hiss sound
 
-        // Main Animation Loop for interactive physics overlay
-        function animateCanvas() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            permanentDrips = [];
+            showToast("🧹 벽면을 깨끗하게 도색 정돈했습니다.");
+        }
+
+        // Loop Runner for painting logic
+        function runSprayLoop() {
+            tempCtx.clearRect(0, 0, tempCanvas.width, tempCanvas.height);
+
+            // 1. Process active spark particles (flying vapor)
             particles = particles.filter(p => p.alpha > 0);
             particles.forEach(p => {
                 p.update();
                 p.draw();
             });
-            requestAnimationFrame(animateCanvas);
-        }
-        animateCanvas();
 
+            // 2. Process permanent downward gravitating drips
+            permanentDrips = permanentDrips.filter(d => !d.isDone);
+            permanentDrips.forEach(d => {
+                d.updateAndDraw();
+            });
+
+            requestAnimationFrame(runSprayLoop);
+        }
+        runSprayLoop();
 
         // Window Loaded Initializations
         window.onload = function() {
             initTheme();
             resetArray();
             renderGuestbook();
+            setTimeout(resizeCanvases, 500); // Recalculate full height safe boundary
         }
     </script>
 </body>
